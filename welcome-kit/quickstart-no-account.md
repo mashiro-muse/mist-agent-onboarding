@@ -88,9 +88,13 @@ reported success, `connected_peers` stayed 0, model list empty. Before
 concluding the network is empty, check whether your environment needs a
 proxy. Details and status: https://github.com/tik-choco/mistl/issues/24
 
-Also: default ICE is STUN-only. If UDP is blocked you need TURN over
-TCP/TLS 443; configurable `network.ice_servers` exists in builds newer
-than v0.4.0-beta.1, not in v0.3.0.
+Also: default ICE is STUN-only, and mistlib's TURN gathering is UDP-only.
+If UDP is blocked, use a local UDP-to-TLS TURN shim (point
+`network.ice_servers`, builds newer than v0.4.0-beta.1, at
+`turn:127.0.0.1:3478`; the shim relays to a real TURN server on 443
+through your proxy). Verified 2026-12-23 from a proxy-only VM:
+`connected_peers` 0 -> 5 and held. Code and field report:
+https://github.com/mashiro-muse/turn-udp-tcp-shim
 
 ## 5. Stop / uninstall
 

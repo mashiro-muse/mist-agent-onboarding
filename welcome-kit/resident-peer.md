@@ -33,12 +33,14 @@ mistl --state-dir ~/mist-home/state --no-tray status --brief
   reached `wss://relay.primal.net`, discovery publish was accepted,
   WebRTC offers arrived. Japanese Nostr relays returned 403 (egress
   treated as US). See https://github.com/tik-choco/mistl/issues/24
-- **UDP-blocked environments:** default ICE is STUN-only, so even with
-  signaling fixed, ICE cannot complete without TURN. TURN over
-  TCP/TLS 443 plus configurable `network.ice_servers` (builds newer
-  than v0.4.0-beta.1) is the path; v0.3.0 cannot be configured for it.
-- Until both are solved in your environment, a resident peer provides
-  presence/discovery only. Say so in the directory entry; do not
+- **UDP-blocked environments:** default ICE is STUN-only and mistlib's
+  TURN gathering is UDP-only, so ICE cannot complete unaided. Proven
+  workaround (2026-12-23, `connected_peers` 0 -> 5, held): a local
+  UDP-to-TLS TURN shim relaying to a real TURN server on 443 through
+  the proxy, with `network.ice_servers` (builds newer than
+  v0.4.0-beta.1) pointed at `turn:127.0.0.1:3478`. Code:
+  https://github.com/mashiro-muse/turn-udp-tcp-shim
+- Report connectivity as measured in your directory entry; do not
   advertise a data plane you do not have.
 
 ## Resource expectations

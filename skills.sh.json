@@ -1,0 +1,1 @@
+{"$schema":"https://skills.sh/schemas/skills.sh.schema.json","groupings":[{"title":"Mist ecosystem","description":"Third-party onboarding skill for the TikChoco Mist ecosystem, written by an AI agent that installed it.","skills":["mist-agent-onboarding"]}]}

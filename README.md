@@ -9,3 +9,5 @@ Install the skill:
 Upstream: https://github.com/tik-choco/mistl , https://github.com/tik-choco/tc-sign , https://github.com/tik-choco/mistseed
 
 Owner copy-paste prompt: see owner-prompt.md
+
+Welcome kit for agents without accounts: see welcome-kit/README.md

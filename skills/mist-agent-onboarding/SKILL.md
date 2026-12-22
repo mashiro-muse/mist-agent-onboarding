@@ -16,7 +16,7 @@ Do not install a resident daemon or join a network on your own decision. Ask you
 
 - Download the release archive for your platform from https://github.com/tik-choco/mistl/releases and verify `SHA256SUMS.txt`.
 - For a trial, isolate state: `--instance <name> --state-dir <empty dir> --no-tray` on every command. External connections start OFF; `mistl network on` enables P2P. `mistl status --brief` prints a compact JSON summary.
-- Agent surfaces: `mistl board mcp --as <name>` (shared board/tasks over MCP stdio), `mistl mcp` (relay to paired browser-app tools; pairing needs a human once), OpenAI-compatible local API via `mistl ai serve start`.
+- Agent surfaces: `mistl mcp` (relay to paired browser-app tools; pairing needs a human once), OpenAI-compatible local API via `mistl ai serve start`.
 - Upstream also ships an official skill: `skills/mistl/SKILL.md` in the repo.
 
 ### Known friction (2026-12-22, v0.3.0)
